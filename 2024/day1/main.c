@@ -50,8 +50,6 @@ void parse_pairs(const char* puzzle_input, size_t* list_one_dest, size_t* list_t
     char num_buf[10];
     size_t buf_idx = 0;
 
-    char* buf_cursor = num_buf;
-
     size_t list_one_idx = 0;
     size_t list_two_idx = 0;
 
@@ -66,7 +64,7 @@ void parse_pairs(const char* puzzle_input, size_t* list_one_dest, size_t* list_t
 
         if(*puzzle_input == ' ' && buf_idx != 0)
         {
-            num_buf[buf_idx + 1] = '\0';
+            num_buf[buf_idx] = '\0';
             list_one_dest[list_one_idx] = atol(num_buf);
 
             list_one_idx++;
@@ -75,7 +73,7 @@ void parse_pairs(const char* puzzle_input, size_t* list_one_dest, size_t* list_t
 
         if(*puzzle_input == '\n' && buf_idx != 0)
         {
-            num_buf[buf_idx + 1] = '\0';
+            num_buf[buf_idx] = '\0';
             list_two_dest[list_two_idx] = atol(num_buf);
 
             list_two_idx++;
@@ -88,7 +86,7 @@ void parse_pairs(const char* puzzle_input, size_t* list_one_dest, size_t* list_t
     // There might be an extra argument in the buffer waiting to be processed
     if(buf_idx != 0)
     {
-        num_buf[buf_idx + 1] = '\0';
+        num_buf[buf_idx] = '\0';
         list_two_dest[list_two_idx] = atol(num_buf);
         list_two_idx++;
     }
