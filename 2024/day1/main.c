@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include <cgmint.h>
 #include <input_utils.h>
 
@@ -100,7 +101,7 @@ void part_one(size_t* list_one, size_t* list_two, size_t list_size, size_t num_p
         size_t val_two = find_smallest_unvisited(list_two, list_two_visited, list_size);
 
         // We only care about the difference so we take the absolute value
-        sum += abs(val_one - val_two);
+        sum += labs((ssize_t)(val_one - val_two));
     }
 
     printf("The sum of differences is: %zu\n", sum);
@@ -141,7 +142,7 @@ int main(int argc, char** argv)
     }
 
     char* file_contents = ReadFile(argv[1]);
-    
+
     if(!file_contents)
     {
         puts("Unable to open input file for reading.");
