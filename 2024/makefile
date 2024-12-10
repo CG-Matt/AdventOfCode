@@ -1,4 +1,10 @@
-.PHONY: day1
+.PHONY: all 1
 
-day1:
-	gcc -o solution day1/main.c
+CC=gcc
+ARGS=-Wall -Wextra
+INCLUDE=-Icommon
+
+all: 1
+
+1:
+	$(CC) $(ARGS) -o day1/solution $(INCLUDE) day1/main.c
