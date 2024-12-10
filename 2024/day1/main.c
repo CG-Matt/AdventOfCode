@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/stat.h>
+#include <cgmint.h>
+#include <input_utils.h>
 
 #define NOT_VISITED 0
 #define VISITED     1
 
-size_t find_smallest_unvisited(const size_t* list, unsigned char* visit_list, size_t size)
+size_t find_smallest_unvisited(const size_t* list, u8* visit_list, size_t size)
 {
     size_t smallest_value = -1UL;
     size_t smallest_index = 0;
@@ -27,21 +28,6 @@ size_t find_smallest_unvisited(const size_t* list, unsigned char* visit_list, si
     // Mark value as visited and return
     visit_list[smallest_index] = VISITED;
     return list[smallest_index];
-}
-
-size_t get_num_pairs(const char* puzzle_input)
-{
-    // There should always be at least one pair
-    size_t number_of_pairs = 1;
-
-    // Loop over input until null terminator
-    while(*puzzle_input)
-    {
-        if(*puzzle_input == '\n') number_of_pairs++;
-        puzzle_input++;
-    }
-
-    return number_of_pairs;
 }
 
 void parse_pairs(const char* puzzle_input, size_t* list_one_dest, size_t* list_two_dest, size_t* list_size_dest)
@@ -103,8 +89,8 @@ void parse_pairs(const char* puzzle_input, size_t* list_one_dest, size_t* list_t
 void part_one(size_t* list_one, size_t* list_two, size_t list_size, size_t num_pairs)
 {
     // Malloc arrays to store which numbers in the lists have been visited
-    unsigned char* list_one_visited = calloc(num_pairs, sizeof(unsigned char));
-    unsigned char* list_two_visited = calloc(num_pairs, sizeof(unsigned char));
+    u8* list_one_visited = calloc(num_pairs, sizeof(u8));
+    u8* list_two_visited = calloc(num_pairs, sizeof(u8));
 
     size_t sum = 0;
 
@@ -154,27 +140,16 @@ int main(int argc, char** argv)
         exit(EXIT_FAILURE);
     }
 
-    struct stat file_info;
-
-    FILE* in_file = fopen(argv[1], "r");
+    char* file_contents = ReadFile(argv[1]);
     
-    if(!in_file)
+    if(!file_contents)
     {
         puts("Unable to open input file for reading.");
         exit(EXIT_FAILURE);
     }
 
-    stat(argv[1], &file_info);
-
-    // The input file should be a text file with no null bytes, ie. a string.
-    // Therefore it should be ok to add 1 to the size and null terminate it.
-    char* file_contents = malloc(file_info.st_size + 1);
-    fread(file_contents, 1, file_info.st_size, in_file);
-    file_contents[file_info.st_size] = '\0';
-    fclose(in_file);
-
     // Get the number of pairs in the input file
-    size_t number_of_pairs = get_num_pairs(file_contents);
+    size_t number_of_pairs = GetLineCount(file_contents);
 
     // Malloc arrays to store the numbers
     size_t* list_one = malloc(sizeof(size_t) * number_of_pairs);
