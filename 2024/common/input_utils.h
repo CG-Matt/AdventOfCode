@@ -33,6 +33,34 @@ char* ReadFile(const char* path)
 }
 
 /**
+ * This function is an extension of the `ReadFile` function.
+ * Reads the provided input file and returns its contents.
+ * Will exit the program if an error occurs.
+ * This functions returns a malloced pointer.
+ * @param argc Number of arguments
+ * @param argv Pointer to the arguments
+ * @return Null-terminated string with the contents of the file if successful, ```NULL``` otherwise.
+ */
+char* GetInput(int argc, char** argv)
+{
+    if(argc < 2)
+    {
+        puts("Please provide a file name to execute.");
+        exit(EXIT_FAILURE);
+    }
+
+    char* data = ReadFile(argv[1]);
+
+    if(!data)
+    {
+        puts("Unable to open input file for reading.");
+        exit(EXIT_FAILURE);
+    }
+
+    return data;
+}
+
+/**
  * Gets the number of lines in a null-terminated string.
  * i.e the number of new-line characters + 1.
  * @param str Null-terminated string to check.
