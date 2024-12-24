@@ -131,15 +131,6 @@ void part_two(char* matrix, size_t width, size_t length)
             char c = matrix[y * length + x];
 
             if(c != 'A') continue;
-
-            // Check for every possible direction
-            // for(int y_dir = -1; y_dir < 2; y_dir++)
-            // {
-                // for(int x_dir = -1; x_dir < 2; x_dir++)
-                // {
-                // }
-            // }
-
             
             if(check_bounds_box(x, y, width, length))
             {
