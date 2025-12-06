@@ -1,4 +1,4 @@
-mod common;
+use shared;
 
 struct Range
 {
@@ -66,18 +66,8 @@ fn flatten_ranges(ranges: Vec<Range>) -> Vec<Range>
                 Some(range_index) =>
                 {
                     flattened = false;
-
-                    // print!("Flattening: {:15}-{:15} + {:15}-{:15} -> ",
-                    //     new_ranges[range_index].start,
-                    //     new_ranges[range_index].end,
-                    //     new_range.start,
-                    //     new_range.end
-                    // );
-
                     new_ranges[range_index].start = new_ranges[range_index].start.min(new_range.start);
                     new_ranges[range_index].end = new_ranges[range_index].end.max(new_range.end);
-
-                    // println!("{:15}-{:15}", new_ranges[range_index].start, new_ranges[range_index].end);
                 },
                 None =>
                 {
@@ -85,14 +75,13 @@ fn flatten_ranges(ranges: Vec<Range>) -> Vec<Range>
                 }
             }
         }
-
         to_flatten = new_ranges;
     }
 
     to_flatten
 }
 
-fn part_one(ranges: &Vec<Range>, available_ids: &str)
+fn part_one(ranges: &Vec<Range>, available_ids: &str) -> usize
 {
     let mut count: usize = 0;
 
@@ -106,10 +95,10 @@ fn part_one(ranges: &Vec<Range>, available_ids: &str)
         }
     }
 
-    println!("Part 1: {}", count);
+    count
 }
 
-fn part_two(ranges: &Vec<Range>)
+fn part_two(ranges: &Vec<Range>) -> usize
 {
     let mut count: usize = 0;
 
@@ -118,18 +107,19 @@ fn part_two(ranges: &Vec<Range>)
         count += (range.end - range.start) + 1;
     }
 
-    println!("Part 2: {}", count);
+    count
 }
 
 fn main()
 {
     // Read in input
-    let contents = match common::get_input()
+    let contents = match shared::input::get()
     {
         Ok(value) => value,
         Err(err) => { println!("{}", err); return; }
     };
 
+    // Parse input
     let parts: Vec<&str> = contents.split("\n\n").collect();
 
     if parts.len() != 2
@@ -148,27 +138,38 @@ fn main()
         ranges.push(Range::from_text(range));
     }
 
-    // println!("Starting with {} ranges", ranges.len());
-
-    // println!("Original ranges:");
-    // for range in &ranges
-    // {
-    //     println!("  * {} -> {}", range.start, range.end);
-    // }
-
     let new_ranges = flatten_ranges(ranges);
 
-    // println!("Final range count: {}", new_ranges.len());
+    // Calculate answers
+    println!("Part 1: {}", part_one(&new_ranges, &available_ids));
+    println!("Part 2: {}", part_two(&new_ranges));
 
-    // ranges_non_overlapping(new_ranges);
+    // Perform benchmarking
+    shared::benchmark::bench_full(
+        10_000,
+        || {
+            let mut ranges: Vec<Range> = Vec::new();
 
-    // println!("Flattened Ranges:");
-    // for range in &new_ranges
-    // {
-    //     println!("  * {} -> {}", range.start, range.end);
-    // }
+            for range in fresh_id_ranges.lines()
+            {
+                ranges.push(Range::from_text(range));
+            }
 
-    // Run solutions
-    part_one(&new_ranges, available_ids);
-    part_two(&new_ranges);
+            let new_ranges = flatten_ranges(ranges);
+
+            part_one(&new_ranges, &available_ids);
+        },
+        || {
+            let mut ranges: Vec<Range> = Vec::new();
+
+            for range in fresh_id_ranges.lines()
+            {
+                ranges.push(Range::from_text(range));
+            }
+
+            let new_ranges = flatten_ranges(ranges);
+
+            part_two(&new_ranges);
+        }
+    );
 }

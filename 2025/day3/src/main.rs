@@ -1,6 +1,6 @@
-mod common;
+use shared;
 
-fn part_one(input: &String)
+fn part_one(input: &String) -> usize
 {
     let mut sum: usize = 0;
 
@@ -27,10 +27,10 @@ fn part_one(input: &String)
         sum +=  b as usize - 0x30;
     }
 
-    println!("Joltage sum is: {}", sum);
+    sum
 }
 
-fn part_two(input: &String)
+fn part_two(input: &String) -> u64
 {
     let mut sum: u64 = 0;
 
@@ -95,19 +95,26 @@ fn part_two(input: &String)
         sum += num;
     }
 
-    println!("Joltage sum is: {}", sum);
+    sum
 }
 
 fn main()
 {
     // Read in input
-    let contents = match common::get_input()
+    let contents = match shared::input::get()
     {
         Ok(value) => value,
         Err(err) => { println!("{}", err); return; }
     };
 
-    // Run solutions
-    part_one(&contents);
-    part_two(&contents);
+    // Calculate answers
+    println!("Part 1: {} Jolts", part_one(&contents));
+    println!("Part 2: {} Jolts", part_two(&contents));
+
+    // Perform benchmarking
+    shared::benchmark::bench_full(
+        10_000,
+        || { part_one(&contents); },
+        || { part_two(&contents); }
+    );
 }

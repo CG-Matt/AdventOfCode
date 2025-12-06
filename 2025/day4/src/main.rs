@@ -1,4 +1,4 @@
-mod common;
+use shared;
 
 struct Grid
 {
@@ -65,7 +65,7 @@ impl Grid
     }
 }
 
-fn part_one(input: &Grid)
+fn part_one(input: &Grid) -> usize
 {
     let mut count: usize = 0;
 
@@ -80,10 +80,10 @@ fn part_one(input: &Grid)
         }
     }
 
-    println!("Part 1: {}", count);
+    count
 }
 
-fn part_two(input: &mut Grid)
+fn part_two(input: &mut Grid) -> usize
 {
     let mut count: usize = 0;
     let mut this_count: usize = 1;
@@ -107,21 +107,30 @@ fn part_two(input: &mut Grid)
         count += this_count;
     }
 
-    println!("Part 2: {}", count);
+    count
 }
 
 fn main()
 {
     // Read in input
-    let contents = match common::get_input()
+    let contents = match shared::input::get()
     {
         Ok(value) => value,
         Err(err) => { println!("{}", err); return; }
     };
 
-    let mut grid = Grid::from_ascii(&contents);
+    // Parse Input
+    let grid = Grid::from_ascii(&contents);
+    let mut grid2 = Grid::from_ascii(&contents);
 
-    // Run solutions
-    part_one(&grid);
-    part_two(&mut grid);
+    // Calculate answers
+    println!("Part 1: {}", part_one(&grid));
+    println!("Part 2: {}", part_two(&mut grid2));
+
+    // Perform benchmarking
+    shared::benchmark::bench_full(
+        10_000,
+        || { part_one(&grid); },
+        || { part_two(&mut grid2); }
+    );
 }

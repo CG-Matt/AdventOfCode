@@ -1,4 +1,5 @@
-use std::{collections::HashSet, env, fs};
+use shared;
+use std::collections::HashSet;
 
 struct IDPair
 {
@@ -8,7 +9,7 @@ struct IDPair
     factors: Vec<usize>,
 }
 
-fn part_one(input: &String)
+fn part_one(input: &String) -> usize
 {
     let mut pairs: Vec<IDPair> = Vec::new();
 
@@ -44,10 +45,10 @@ fn part_one(input: &String)
         }
     }
 
-    println!("Part 1: {}", sum);
+    sum
 }
 
-fn part_two(input: &String)
+fn part_two(input: &String) -> usize
 {
     let mut pairs: Vec<IDPair> = Vec::new();
 
@@ -130,24 +131,26 @@ fn part_two(input: &String)
         sum += num;
     }
 
-    println!("Part 2: {}", sum);
+    sum
 }
 
 fn main()
 {
-    // Get input file name
-    let args: Vec<String> = env::args().collect();
-
-    if args.len() < 2
-    {
-        println!("Usage: {}: <input-file>", args[0]);
-        return;
-    }
-
     // Read in input
-    let contents = fs::read_to_string(&args[1]).expect("Error reading input file contents");
+    let contents = match shared::input::get()
+    {
+        Ok(value) => value,
+        Err(err) => { println!("{}", err); return; }
+    };
 
-    // Run solutions
-    part_one(&contents);
-    part_two(&contents);
+    // Calculate answers
+    println!("Part 1: {}", part_one(&contents));
+    println!("Part 2: {}", part_two(&contents));
+
+    // Perform benchmarking
+    shared::benchmark::bench_full(
+        100,
+        || { part_one(&contents); },
+        || { part_two(&contents); }
+    );
 }

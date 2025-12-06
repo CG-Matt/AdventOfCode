@@ -1,6 +1,6 @@
 use std::{env, fs};
 
-pub fn get_input() -> Result<String, String>
+pub fn get() -> Result<String, String>
 {
     // Get input file name
     let args: Vec<String> = env::args().collect();

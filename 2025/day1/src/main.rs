@@ -1,4 +1,4 @@
-use std::{env, fs};
+use shared;
 
 enum Direction
 {
@@ -12,7 +12,7 @@ struct Movement
     amount: u16,
 }
 
-fn part_one(input: &String)
+fn part_one(input: &String) -> u16
 {
     let mut dial: u16 = 50;
     let mut pass: u16 = 0;
@@ -56,10 +56,11 @@ fn part_one(input: &String)
         pass += (dial == 0) as u16;
     }
 
-    println!("The password is: {}", pass);
+    // println!("The password is: {}", pass);
+    pass
 }
 
-fn part_two(input: &String)
+fn part_two(input: &String) -> u16
 {
     let mut dial: u16 = 50;
     let mut pass: u16 = 0;
@@ -128,22 +129,27 @@ fn part_two(input: &String)
 
     }
 
-    println!("The password is: {}", pass);
+    // println!("The password is: {}", pass);
+    pass
 }
 
 fn main()
 {
-    let args: Vec<String> = env::args().collect();
-
-    if args.len() < 2
-    {
-        println!("Usage: {}: <input-file>", args[0]);
-        return;
-    }
-
     // Read in input
-    let contents = fs::read_to_string(&args[1]).expect("Error reading input file contents");
+    let contents = match shared::input::get()
+    {
+        Ok(value) => value,
+        Err(err) => { println!("{}", err); return; }
+    };
 
-    part_one(&contents);
-    part_two(&contents);
+    // Calculate answers
+    println!("Part 1: {}", part_one(&contents));
+    println!("Part 2: {}", part_two(&contents));
+
+    // Perform benchmarking
+    shared::benchmark::bench_full(
+        10_000,
+        || { part_one(&contents); },
+        || { part_two(&contents); }
+    );
 }
