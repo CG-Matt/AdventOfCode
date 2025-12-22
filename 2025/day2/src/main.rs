@@ -1,39 +1,59 @@
 use shared;
 use std::collections::HashSet;
 
-struct IDPair
+struct Range
 {
-    first: usize,
-    last:  usize,
+    start: usize,
+    end:  usize,
     digits: usize,
     factors: Vec<usize>,
 }
 
+impl Range
+{
+    fn new(start: usize, end: usize) -> Range
+    {
+        return Range { start: start, end: end, digits: 0, factors: Vec::new() }
+    }
+}
+
+fn parse_range_with_count(range_str: &str) -> (usize, usize, usize, usize)
+{
+    let (start_str, end_str) = range_str.split_at(
+        range_str
+            .chars()
+            .position(|c| c == '-')
+            .expect("ID Pair must contain '-'")
+    );
+
+    let start: usize = start_str.parse().expect("ID must be numeric");
+    let end: usize   = end_str.trim_start_matches('-').parse().expect("ID must be numeric");
+
+    (start, start_str.len(), end, end_str.trim_start_matches('-').len())
+}
+
+fn parse_range(range_str: &str) -> (usize, usize)
+{
+    let (start, _, end, _) = parse_range_with_count(range_str);
+    (start, end)
+}
+
 fn part_one(input: &String) -> usize
 {
-    let mut pairs: Vec<IDPair> = Vec::new();
+    let mut pairs: Vec<Range> = Vec::new();
 
     // Parse ranges
     for range in input.trim().split(',')
     {
-        let (start_str, end_str) = range.split_at(
-            range
-                .chars()
-                .position(|c| c == '-')
-                .expect("ID Pair must contain '-'")
-            );
-        
-        let start = start_str.parse().expect("Must start with some ID");
-        let end = end_str.trim_start_matches('-').parse().expect("Must end with some ID");
-        
-        pairs.push(IDPair { first: start, last: end, digits: 0, factors: Vec::new() });
+        let (start, end) = parse_range(range);
+        pairs.push(Range::new(start, end));
     }
 
     let mut sum = 0;
 
     for pair in pairs
     {
-        for n in pair.first..=pair.last
+        for n in pair.start..=pair.end
         {
             let number = n.to_string();
             let (low, high) = number.split_at(number.len() / 2);
@@ -50,43 +70,32 @@ fn part_one(input: &String) -> usize
 
 fn part_two(input: &String) -> usize
 {
-    let mut pairs: Vec<IDPair> = Vec::new();
+    let mut pairs: Vec<Range> = Vec::new();
 
     // Parse ranges
     for range in input.trim().split(',')
     {
-        let (start_str, mut end_str) = range.split_at(
-            range
-                .chars()
-                .position(|c| c == '-')
-                .expect("ID Pair must contain '-'")
-            );
-        
-        // Remove '-' from start of end_str
-        end_str = end_str.trim_start_matches('-');
+        let (start, start_len, end, end_len) = parse_range_with_count(range);
 
-        // Get starting and ending numbers
-        let start = start_str.parse().expect("Must start with some ID");
-        let end = end_str.parse().expect("Must end with some ID");
-        
-        for n_digits in start_str.len()..=end_str.len()
+        for n_digits in start_len..=end_len
         {
             // Create a new range that works in the size
-            let new_start: usize = if n_digits == start_str.len() { start } else { 10usize.pow((n_digits - 1) as u32) };
-            let new_end: usize = if n_digits == end_str.len() { end } else { 10_usize.pow((n_digits) as u32) - 1 };
+            let new_start: usize = if n_digits == start_len { start } else { 10usize.pow((n_digits - 1) as u32) };
+            let new_end: usize = if n_digits == end_len { end } else { 10_usize.pow((n_digits) as u32) - 1 };
 
-            // Set up factor set
-            let mut loc_factors: Vec<usize> = Vec::new();
+            let mut range = Range::new(new_start, new_end);
+
+            range.digits = n_digits;
 
             for pf in 1..new_end.to_string().len()
             {
                 if n_digits % pf == 0 && n_digits > 1
                 {
-                    loc_factors.push(pf);
+                    range.factors.push(pf);
                 }
             }
 
-            pairs.push(IDPair { first: new_start, last: new_end, digits: n_digits, factors: loc_factors });
+            pairs.push(range);
         }
     }
 
@@ -99,7 +108,7 @@ fn part_two(input: &String) -> usize
         // For each factor in this range
         for factor in pair.factors.to_owned()
         {
-            let mut n = pair.first / 10_usize.pow(((pair.digits - factor)) as u32);
+            let mut n = pair.start / 10_usize.pow(((pair.digits - factor)) as u32);
 
             loop
             {
@@ -110,12 +119,12 @@ fn part_two(input: &String) -> usize
                     new_num += n;
                 }
 
-                if new_num >= pair.first && new_num <= pair.last
+                if new_num >= pair.start && new_num <= pair.end
                 {
                     invalid.insert(new_num);
                 }
 
-                if new_num > pair.last
+                if new_num > pair.end
                 {
                     break;
                 }
