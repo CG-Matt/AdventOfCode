@@ -1,0 +1,12 @@
+{
+  "name": "aoc-2022",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "setup": "node src/setup.js"
+  },
+  "author": "CG-Matt",
+  "license": "ISC"
+}
