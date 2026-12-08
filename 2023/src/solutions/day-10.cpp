@@ -6,9 +6,9 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <algorithm>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 
 template<typename T>
 using set = std::unordered_set<T>;
@@ -125,8 +125,7 @@ void part_one()
 {
     using std::string, std::vector, std::string_view;
 
-    // char_matrix grid = parse_input_matrix("./day10/input_test.txt");
-    char_matrix grid = parse_input_matrix("./day10/input_main.txt");
+    char_matrix grid = AoCLib::Input::asMatrix();
 
     Point start;
 
@@ -198,8 +197,7 @@ void part_two()
 {
     using std::string, std::vector, std::string_view;
 
-    char_matrix grid = parse_input_matrix("./day10/input_test_two.txt");
-    // char_matrix grid = parse_input_matrix("./day10/input_main.txt");
+    char_matrix grid = AoCLib::Input::asMatrix();
 
     Point start;
 
@@ -254,8 +252,10 @@ void part_two()
 
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(10, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

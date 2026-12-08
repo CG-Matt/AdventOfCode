@@ -3,16 +3,15 @@
 #include <string>
 #include <string_view>
 #include <vector>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 
 void part_one()
 {
     using std::string, std::vector, std::string_view;
 
-    // str_vec lines = parse_input("./day9/input_test.txt");
-    str_vec lines = parse_input("./day9/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     size_t pattern_sum = 0;
 
@@ -67,8 +66,7 @@ void part_two()
 {
     using std::string, std::vector, std::string_view;
 
-    // str_vec lines = parse_input("./day9/input_test.txt");
-    str_vec lines = parse_input("./day9/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     size_t pattern_sum = 0;
 
@@ -119,8 +117,10 @@ void part_two()
     printf("%lu\n", pattern_sum);
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(9, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

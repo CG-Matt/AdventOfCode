@@ -1,5 +1,4 @@
-#include "file_parser.h"
-#include <stdio.h>
+#include "file_parser.hpp"
 #include <iostream>
 #include <algorithm>
 #include <unordered_set>
@@ -19,7 +18,7 @@ std::vector<std::string> parse_input(const std::string& file_path)
 {
     std::vector<std::string> out;
     std::ifstream file_d(file_path);
-    if(!file_d.is_open()){ std::cout << "Unable to open requested file, exiting..."; exit(EXIT_FAILURE); }
+    if(!file_d.is_open()){ std::cout << "Unable to open requested file, exiting..." << std::endl; exit(EXIT_FAILURE); }
     std::stringstream buffer;
     buffer << file_d.rdbuf();
     std::string file_contents = buffer.str();
@@ -34,16 +33,11 @@ std::vector<std::string> parse_input(const std::string& file_path)
     return out;
 }
 
-// std::vector<std::vector<std::string>> parse_input_sections(const std::string& file_path)
-// {
-
-// }
-
 std::vector<std::vector<char>> parse_input_matrix(const std::string& file_path)
 {
     std::vector<std::vector<char>> out;
     std::ifstream file_d(file_path);
-    if(!file_d.is_open()){ std::cout << "Unable to open requested file, exitng..."; exit(EXIT_FAILURE); }
+    if(!file_d.is_open()){ std::cout << "Unable to open requested file, exitng..." << std::endl; exit(EXIT_FAILURE); }
     std::stringstream buffer;
     buffer << file_d.rdbuf();
     std::string file_contents = buffer.str();
@@ -67,7 +61,7 @@ std::string get_input_tokens(const std::string& file_path, const std::string& ex
 {
     std::string out;
     std::ifstream file_d(file_path);
-    if(!file_d.is_open()){ std::cout << "Unable to open requested file, exitng..."; exit(EXIT_FAILURE); }
+    if(!file_d.is_open()){ std::cout << "Unable to open requested file, exitng..." << std::endl; exit(EXIT_FAILURE); }
     std::stringstream buffer;
     buffer << file_d.rdbuf();
     std::string file_contents = buffer.str();

@@ -4,16 +4,15 @@
 #include <vector>
 #include <unordered_set>
 #include <algorithm>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 
 void part_one()
 {
     using std::string, std::vector, std::unordered_set, std::string_view;
 
-    // str_vec lines = parse_input("./day4/input_test.txt");
-    str_vec lines = parse_input("./day4/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     int total_points = 0;
 
@@ -53,8 +52,7 @@ void part_two()
     vector<int> card_scores;
     vector<size_t> scratch_cards;
 
-    // str_vec lines = parse_input("./day4/input_test.txt");
-    str_vec lines = parse_input("./day4/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     for(size_t i = 0; i < lines.size(); i++)
     {
@@ -89,8 +87,10 @@ void part_two()
     std::cout << total_card_count << "\n";
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(4, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

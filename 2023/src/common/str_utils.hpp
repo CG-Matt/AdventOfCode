@@ -1,6 +1,7 @@
 #pragma once
 
-#include <short_types.h>
+#include <cstdint>
+#include "short_types.hpp"
 
 strv_vec split_string(std::string_view str, std::string_view delim)
 {

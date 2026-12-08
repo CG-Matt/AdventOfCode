@@ -1,38 +1,42 @@
-.PHONY: all 1 2 3 4 5 6 7 8 9
+.PHONY: all clean
 
-CC=g++
-CCFLAGS= -std=c++17 -Wall -Wextra -s
-INC= -I./common
-LIB= common/file_parser.cpp
+SRC_DIR		= src
+COM_DIR		= $(SRC_DIR)/common
+SOL_DIR		= $(SRC_DIR)/solutions
+BLD_DIR		= build
+OUT_DIR		= $(BLD_DIR)/bin
+COUT_DIR	= $(BLD_DIR)/common
 
-all: 1 2 3 4 5 6 7 8 9
+COMMON		= $(wildcard $(COM_DIR)/*.cpp)
+SOLS		= $(wildcard $(SOL_DIR)/*.cpp)
 
-1:
-	$(CC) $(CCFLAGS) -o day1.exec day1/main.cpp $(LIB) $(INC)
+COM_OBJ		= $(patsubst $(COM_DIR)/%.cpp,$(COUT_DIR)/%.o,$(COMMON))
+ALL_SOL		= $(patsubst $(SOL_DIR)/%.cpp,$(OUT_DIR)/%,$(SOLS))
 
-2:
-	$(CC) $(CCFLAGS) -o day2.exec day2/main.cpp $(LIB) $(INC)
+CXX			= g++
+CXXFLAGS	= -std=c++17 -Wall -Wextra
+CPPFLAGS	= -I $(COM_DIR)
+LDFLAGS		= -s
+DEPFLAGS	= -MMD -MP -MF $@.d -MT $@
 
-3:
-	$(CC) $(CCFLAGS) -o day3.exec day3/main.cpp $(LIB) $(INC)
+all: $(ALL_SOL)
 
-4:
-	$(CC) $(CCFLAGS) -o day4.exec day4/main.cpp $(LIB) $(INC)
+-include $(addsuffix .d,$(COM_OBJ) $(ALL_SOL))
 
-5:
-	$(CC) $(CCFLAGS) -o day5.exec day5/main.cpp $(LIB) $(INC)
+$(OUT_DIR)/%: $(SOL_DIR)/%.cpp $(COM_OBJ) | $(OUT_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(DEPFLAGS) $(LDFLAGS) -o $@ $< $(COM_OBJ)
 
-6:
-	$(CC) $(CCFLAGS) -o day6.exec day6/main.cpp $(LIB) $(INC)
+$(COUT_DIR)/%.o: $(COM_DIR)/%.cpp | $(COUT_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(DEPFLAGS) -c -o $@ $<
 
-7:
-	$(CC) $(CCFLAGS) -o day7.exec day7/main.cpp $(LIB) $(INC)
+$(OUT_DIR): | $(BLD_DIR)
+	mkdir -p $@
 
-8:
-	$(CC) $(CCFLAGS) -o day8.exec day8/main.cpp $(LIB) $(INC)
+$(COUT_DIR): | $(BLD_DIR)
+	mkdir -p $@
 
-9:
-	$(CC) $(CCFLAGS) -o day9.exec day9/main.cpp $(LIB) $(INC)
+$(BLD_DIR):
+	mkdir -p $@
 
-10:
-	$(CC) $(CCFLAGS) -o day10.exec day10/main.cpp $(LIB) $(INC)
+clean:
+	$(RM) -r -- $(BLD_DIR)

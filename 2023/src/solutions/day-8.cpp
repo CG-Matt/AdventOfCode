@@ -6,9 +6,9 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <algorithm>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 
 struct Node
 {
@@ -79,8 +79,7 @@ void part_one()
 {
     using std::string, std::vector, std::string_view;
 
-    // string contents = read_input("./day8/input_test.txt");
-    string contents = read_input("./day8/input_main.txt");
+    string contents = AoCLib::Input::full();
     strv_vec s_contents = split_string(contents, "\n\n");
 
     global_instruction_list = s_contents[0];
@@ -145,8 +144,7 @@ void part_two()
 {
     using std::string, std::vector, std::string_view;
 
-    // string contents = read_input("./day8/input_test_2.txt");
-    string contents = read_input("./day8/input_main.txt");
+    string contents = AoCLib::Input::full();
     strv_vec s_contents = split_string(contents, "\n\n");
 
     global_instruction_list = s_contents[0];
@@ -236,8 +234,10 @@ void part_two()
     printf("%lu\n", steps);
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(8, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

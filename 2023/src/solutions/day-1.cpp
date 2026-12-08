@@ -2,8 +2,8 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <file_parser.h>
-#include <short_types.h>
+#include "short_types.hpp"
+#include "aoclib.hpp"
 
 static const std::unordered_set<char> numbers = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 
@@ -25,8 +25,7 @@ void part_one()
 {
     using std::string;
 
-    // str_vec lines = parse_input("./day1/input_test.txt");
-    str_vec lines = parse_input("./day1/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
     str_vec cal_val;
 
     for(string line : lines)
@@ -47,8 +46,7 @@ void part_two()
 {
     using std::string;
 
-    // str_vec lines = parse_input("./day1/input_test.txt");
-    str_vec lines = parse_input("./day1/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
     str_vec cal_val;
 
     for(string line : lines)
@@ -87,8 +85,10 @@ void part_two()
     std::cout << sum << std::endl;
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(1, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

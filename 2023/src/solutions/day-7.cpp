@@ -4,9 +4,9 @@
 #include <string_view>
 #include <vector>
 #include <unordered_map>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 
 enum HandType : uint8_t
 {
@@ -233,8 +233,7 @@ void part_one()
 {
     using std::string, std::vector, std::string_view;
 
-    // str_vec lines = parse_input("./day7/input_test.txt");
-    str_vec lines = parse_input("./day7/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     vector<Hand> hands;
     vector<Card> card_counter;
@@ -263,8 +262,7 @@ void part_two()
 {
     using std::string, std::vector, std::string_view;
 
-    // str_vec lines = parse_input("./day7/input_test.txt");
-    str_vec lines = parse_input("./day7/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     vector<Hand> hands;
     vector<Card> card_counter;
@@ -290,8 +288,10 @@ void part_two()
     printf("%lu\n", winnings);
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(7, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

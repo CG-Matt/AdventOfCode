@@ -1,8 +1,6 @@
 #pragma once
 
-#include <string>
-#include <string_view>
-#include <vector>
+#include "common-types.hpp"
 
 typedef std::vector<int> int_vec;
 typedef std::vector<std::string> str_vec;

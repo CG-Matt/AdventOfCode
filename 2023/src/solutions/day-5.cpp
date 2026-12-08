@@ -6,9 +6,9 @@
 #include <unordered_set>
 #include <unordered_map>
 #include <algorithm>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 #include <thread>
 
 struct SeedList
@@ -70,8 +70,7 @@ void part_one()
 {
     using std::string, std::vector, std::unordered_set, std::unordered_map, std::string_view;
 
-    // string file_contents = read_input("./day5/input_test.txt");
-    string file_contents = read_input("./day5/input_main.txt");
+    string file_contents = AoCLib::Input::full();
 
     strv_vec sections = split_string(file_contents, "\n\n");
 
@@ -131,8 +130,7 @@ void part_two()
 {
     using std::string, std::vector, std::unordered_set, std::unordered_map, std::string_view;
 
-    // string file_contents = read_input("./day5/input_test.txt");
-    string file_contents = read_input("./day5/input_main.txt");
+    string file_contents = AoCLib::Input::full();
 
     strv_vec sections = split_string(file_contents, "\n\n");
 
@@ -198,8 +196,10 @@ void part_two()
     // std::cout << *std::min_element(locations.begin(), locations.end()) << "\n";
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(5, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

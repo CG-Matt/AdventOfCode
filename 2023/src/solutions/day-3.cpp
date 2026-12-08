@@ -5,9 +5,9 @@
 #include <unordered_set>
 #include <unordered_map>
 #include <algorithm>
-#include <file_parser.h>
-#include <short_types.h>
-#include <str_utils.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
+#include "str_utils.hpp"
 
 std::string digits = "0123456789";
 
@@ -35,10 +35,8 @@ void part_one()
 {
     using std::string, std::tuple, std::vector, std::unordered_set, std::string_view;
 
-    // char_matrix matrix = parse_input_matrix("./day3/input_test.txt");
-    // string unique_tokens = get_input_tokens("./day3/input_test.txt", "\n.0123456789");
-    char_matrix matrix = parse_input_matrix("./day3/input_main.txt");
-    string unique_tokens = get_input_tokens("./day3/input_main.txt", "\n.0123456789");
+    char_matrix matrix = AoCLib::Input::asMatrix();
+    string unique_tokens = AoCLib::Input::uniqueCharacters("\n.0123456789");
 
     auto [x, y] = get_matrix_size(matrix);
 
@@ -142,8 +140,7 @@ void part_two()
 {
     using std::string, std::tuple, std::vector, std::unordered_set, std::string_view;
 
-    // char_matrix matrix = parse_input_matrix("./day3/input_test.txt");
-    char_matrix matrix = parse_input_matrix("./day3/input_main.txt");
+    char_matrix matrix = AoCLib::Input::asMatrix();
 
     auto [size_x, size_y] = get_matrix_size(matrix);
     int max_x = size_x - 1;
@@ -230,8 +227,10 @@ void part_two()
     std::cout << sum << "\n";
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(3, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";

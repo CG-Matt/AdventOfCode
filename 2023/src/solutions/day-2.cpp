@@ -1,8 +1,9 @@
+#include <cstdint>
 #include <iostream>
 #include <string>
 #include <vector>
-#include <file_parser.h>
-#include <short_types.h>
+#include "aoclib.hpp"
+#include "short_types.hpp"
 
 struct Game
 {
@@ -30,8 +31,7 @@ void part_one()
 {
     using std::string, std::vector, std::string_view;
 
-    // str_vec lines = parse_input("./day2/input_test.txt");
-    str_vec lines = parse_input("./day2/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     int sum = 0;
     for(auto s_line : lines)
@@ -66,8 +66,7 @@ void part_two()
 {
     using std::string, std::vector, std::string_view;
 
-    // str_vec lines = parse_input("./day2/input_test.txt");
-    str_vec lines = parse_input("./day2/input_main.txt");
+    str_vec lines = AoCLib::Input::asLines();
 
     int sum = 0;
     for(auto s_line : lines)
@@ -87,7 +86,7 @@ void part_two()
                 string_view color = pair.at(1);
                 if(color == "red" && count > game.min_red){ game.min_red = count; }
                 if(color == "green" && count > game.min_green){ game.min_green = count; }
-                if(color == "blue" && game.min_blue){ game.min_blue = count; }
+                if(color == "blue" && count > game.min_blue){ game.min_blue = count; }
             }
         }
         sum += game.min_red * game.min_green * game.min_blue;
@@ -95,8 +94,10 @@ void part_two()
     std::cout << sum << std::endl;
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    AoCLib::Setup(2, argc, argv);
+
     std::cout << "Part 1: ";
     part_one();
     std::cout << "Part 2: ";
