@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
-#include <cgmint.h>
-#include <input_utils.h>
+#include "caoclib.h"
+#include "common-types.h"
+#include "input_utils.h"
 
 #define NOT_VISITED 0
 #define VISITED     1
@@ -135,19 +135,9 @@ void part_two(const size_t* list_one, const size_t* list_two, size_t list_size)
 
 int main(int argc, char** argv)
 {
-    if(argc < 2)
-    {
-        puts("Please provide a file name to execute.");
-        exit(EXIT_FAILURE);
-    }
+    AoCLib_Setup(1, argc, argv);
 
-    char* file_contents = ReadFile(argv[1]);
-
-    if(!file_contents)
-    {
-        puts("Unable to open input file for reading.");
-        exit(EXIT_FAILURE);
-    }
+    char* file_contents = AoCLib_ReadInput();
 
     // Get the number of pairs in the input file
     size_t number_of_pairs = GetLineCount(file_contents);

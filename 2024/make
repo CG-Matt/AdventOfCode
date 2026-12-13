@@ -1,9 +1,0 @@
-#!/bin/bash
-
-set -xe
-
-CC='gcc'
-ARGS='-Wall -Wextra'
-INCLUDE='-Icommon'
-
-$CC $ARGS -o "day$1/solution" $INCLUDE "day$1/main.c"

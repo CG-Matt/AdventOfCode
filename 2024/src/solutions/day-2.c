@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <input_utils.h>
-#include <cgmint.h>
+#include "input_utils.h"
+#include "caoclib.h"
+#include "common-types.h"
 
 #define SEARCH_SPACE    0
 #define SEARCH_CHAR     1
@@ -275,19 +276,9 @@ void part_two(size_t* data_matrix, size_t length, size_t width)
 
 int main(int argc, char** argv)
 {
-    if(argc < 2)
-    {
-        puts("Please provide a file name to execute.");
-        exit(EXIT_FAILURE);
-    }
+    AoCLib_Setup(2, argc, argv);
 
-    char* puzzle_input = ReadFile(argv[1]);
-
-    if(!puzzle_input)
-    {
-        puts("Unable to open input file for reading.");
-        exit(EXIT_FAILURE);
-    }
+    char* puzzle_input = AoCLib_ReadInput();
 
     size_t report_count = GetLineCount(puzzle_input);
     size_t report_length = get_longest_report(puzzle_input);

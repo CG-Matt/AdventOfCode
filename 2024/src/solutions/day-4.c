@@ -1,4 +1,7 @@
-#include <common.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "caoclib.h"
+#include "input_utils.h"
 
 int check_bounds(size_t coord, size_t max, int dir)
 {
@@ -144,7 +147,9 @@ void part_two(char* matrix, size_t width, size_t length)
 
 int main(int argc, char** argv)
 {
-    char* puzzle_input = GetInput(argc, argv);
+    AoCLib_Setup(4, argc, argv);
+
+    char* puzzle_input = AoCLib_ReadInput();
 
     size_t width = get_grid_width(puzzle_input);
     size_t length = GetLineCount(puzzle_input);

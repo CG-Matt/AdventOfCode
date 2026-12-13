@@ -1,16 +1,18 @@
-#include <common.h>
 #include <ctype.h>
 #include <string.h>
-#include <cgmint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "common-types.h"
+#include "caoclib.h"
 
 /**
  * Advances `c` until the next instance of 'd' or 'm'
  * @param c The data pointer to advance.
  * @return The advanced data pointer.
  */
-inline char* skip_until_next(char* c)
+static inline char* skip_until_next(char* c)
 {
-    while(*c != 'd' && *c != 'm')
+    while(*c && *c != 'd' && *c != 'm')
         c++;
 
     return c;
@@ -145,7 +147,7 @@ void part_one(char* puzzle_input)
     while(*puzzle_input)
     {
         // Skip until the next 'm' character
-        while(*puzzle_input != 'm') puzzle_input++;
+        while(*puzzle_input && *puzzle_input != 'm') puzzle_input++;
 
         // Search for a valid mul operation
         puzzle_input = search_mul(puzzle_input, &result);
@@ -193,19 +195,9 @@ void part_two(char* puzzle_input)
 
 int main(int argc, char** argv)
 {
-    if(argc < 2)
-    {
-        puts("Please provide a file name to execute.");
-        exit(EXIT_FAILURE);
-    }
+    AoCLib_Setup(3, argc, argv);
 
-    char* puzzle_input = ReadFile(argv[1]);
-
-    if(!puzzle_input)
-    {
-        puts("Unable to open input file for reading.");
-        exit(EXIT_FAILURE);
-    }
+    char* puzzle_input = AoCLib_ReadInput();
 
     part_one(puzzle_input);
     part_two(puzzle_input);

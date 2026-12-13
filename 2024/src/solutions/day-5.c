@@ -1,6 +1,10 @@
-#include <common.h>
-#include <cgmint.h>
-#include <cgmmatrix.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "input_utils.h"
+// #include "cgmint.h"
+#include "common-types.h"
+#include "matrix.h"
+#include "caoclib.h"
 
 #define SEARCH_SPACE    0
 #define SEARCH_CHAR     1
@@ -306,7 +310,9 @@ void part_two(Matrix* update_matrix, Rule* rule_table, size_t rule_count)
 
 int main(int argc, char** argv)
 {
-    char* puzzle_input = GetInput(argc, argv);
+    AoCLib_Setup(5, argc, argv);
+
+    char* puzzle_input = AoCLib_ReadInput();
 
     char* update_section_start = GetUpdateSectionStart(puzzle_input);
     char* rule_section_end = update_section_start - 2;
