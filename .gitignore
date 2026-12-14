@@ -1,0 +1,16 @@
+# Local Advent of Code inputs, samples, and generated puzzle data
+**/input/*
+!**/input/.gitkeep
+input*.txt*
+sample-input.txt
+/2022/day*/out*.txt
+/2022/day*/out*.json
+/2022/day9/visualisation.txt
+/2022/day12/note.txt
+/2022/day13/rules.txt
+/2023/out.txt
+/2023/temp.txt
+
+# Legacy build artifacts
+/2023/**/*.exec
+/2023/**/*.exec.old
