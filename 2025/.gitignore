@@ -14,5 +14,4 @@ target/
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
 
-**/input.txt
-**/sample-input.txt
+input/*.txt
